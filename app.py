@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="ResearchMind · AI Research Agent",
+    page_title="BLUE MIND · AI Research Agent",
     page_icon="🔬",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -30,8 +30,8 @@ def load_css():
     .stApp {
         background: #0a0a0f;
         background-image:
-            radial-gradient(ellipse 80% 50% at 20% -10%, rgba(255,140,50,0.12) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 40% at 80% 110%, rgba(255,80,30,0.08) 0%, transparent 55%);
+            radial-gradient(ellipse 80% 50% at 20% -10%, rgba(50,140,255,0.12) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 40% at 80% 110%, rgba(30,80,255,0.08) 0%, transparent 55%);
     }
 
     /* ── Hide default streamlit chrome ── */
@@ -50,7 +50,7 @@ def load_css():
         font-weight: 500;
         letter-spacing: 0.25em;
         text-transform: uppercase;
-        color: #ff8c32;
+        color: #328cff;
         margin-bottom: 1rem;
         opacity: 0.9;
     }
@@ -64,7 +64,7 @@ def load_css():
         margin: 0 0 1rem;
     }
     .hero h1 span {
-        color: #ff8c32;
+        color: #328cff;
     }
     .hero-sub {
         font-size: 1.05rem;
@@ -78,14 +78,14 @@ def load_css():
     /* ── Divider ── */
     .divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255,140,50,0.3), transparent);
+        background: linear-gradient(90deg, transparent, rgba(50,140,255,0.3), transparent);
         margin: 2rem 0;
     }
 
     /* ── Input card ── */
     .input-card {
         background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,140,50,0.15);
+        border: 1px solid rgba(50,140,255,0.15);
         border-radius: 16px;
         padding: 2rem 2.5rem;
         margin-bottom: 2rem;
@@ -95,7 +95,7 @@ def load_css():
     /* ── Streamlit input overrides ── */
     .stTextInput > div > div > input {
         background: rgba(255,255,255,0.05) !important;
-        border: 1px solid rgba(255,140,50,0.25) !important;
+        border: 1px solid rgba(50,140,255,0.25) !important;
         border-radius: 10px !important;
         color: #f0ebe0 !important;
         font-family: 'DM Sans', sans-serif !important;
@@ -104,21 +104,21 @@ def load_css():
         transition: border-color 0.2s, box-shadow 0.2s !important;
     }
     .stTextInput > div > div > input:focus {
-        border-color: #ff8c32 !important;
-        box-shadow: 0 0 0 3px rgba(255,140,50,0.12) !important;
+        border-color: #328cff !important;
+        box-shadow: 0 0 0 3px rgba(50,140,255,0.12) !important;
     }
     .stTextInput > label {
         font-family: 'DM Mono', monospace !important;
         font-size: 0.72rem !important;
         letter-spacing: 0.15em !important;
         text-transform: uppercase !important;
-        color: #ff8c32 !important;
+        color: #328cff !important;
         font-weight: 500 !important;
     }
 
     /* ── Button ── */
     .stButton > button, form button {
-        background: linear-gradient(135deg, #ff8c32 0%, #ff5a1a 100%) !important;
+        background: linear-gradient(135deg, #328cff 0%, #1a5aff 100%) !important;
         color: #0a0a0f !important;
         font-family: 'Syne', sans-serif !important;
         font-weight: 700 !important;
@@ -129,12 +129,12 @@ def load_css():
         padding: 0.7rem 2.2rem !important;
         cursor: pointer !important;
         transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s !important;
-        box-shadow: 0 4px 20px rgba(255,140,50,0.3) !important;
+        box-shadow: 0 4px 20px rgba(50,140,255,0.3) !important;
         width: 100%;
     }
     .stButton > button:hover, form button:hover {
         transform: translateY(-2px) !important;
-        box-shadow: 0 8px 28px rgba(255,140,50,0.4) !important;
+        box-shadow: 0 8px 28px rgba(50,140,255,0.4) !important;
         opacity: 0.95 !important;
     }
     .stButton > button:active, form button:active {
@@ -153,8 +153,8 @@ def load_css():
         transition: border-color 0.3s;
     }
     .step-card.active {
-        border-color: rgba(255,140,50,0.4);
-        background: rgba(255,140,50,0.04);
+        border-color: rgba(50,140,255,0.4);
+        background: rgba(50,140,255,0.04);
     }
     .step-card.done {
         border-color: rgba(80,200,120,0.3);
@@ -173,7 +173,7 @@ def load_css():
         background: rgba(255,255,255,0.05);
         transition: background 0.3s;
     }
-    .step-card.active::before { background: #ff8c32; }
+    .step-card.active::before { background: #328cff; }
     .step-card.done::before   { background: #50c878; }
     .step-card.error::before  { background: #ff5050; }
 
@@ -188,7 +188,7 @@ def load_css():
         font-size: 0.68rem;
         font-weight: 500;
         letter-spacing: 0.15em;
-        color: #ff8c32;
+        color: #328cff;
         opacity: 0.7;
     }
     .step-title {
@@ -204,7 +204,7 @@ def load_css():
         letter-spacing: 0.1em;
     }
     .status-waiting  { color: #555; }
-    .status-running  { color: #ff8c32; }
+    .status-running  { color: #328cff; }
     .status-done     { color: #50c878; }
     .status-error    { color: #ff5050; }
 
@@ -223,10 +223,10 @@ def load_css():
         font-weight: 500;
         letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: #ff8c32;
+        color: #328cff;
         margin-bottom: 1rem;
         padding-bottom: 0.7rem;
-        border-bottom: 1px solid rgba(255,140,50,0.15);
+        border-bottom: 1px solid rgba(50,140,255,0.15);
     }
     .result-content {
         font-size: 0.92rem;
@@ -239,7 +239,7 @@ def load_css():
     /* ── Report & feedback panels ── */
     .report-panel {
         background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(255,140,50,0.2);
+        border: 1px solid rgba(50,140,255,0.2);
         border-radius: 16px;
         padding: 2rem 2.5rem;
         margin-top: 1rem;
@@ -259,9 +259,9 @@ def load_css():
         margin-bottom: 1.2rem;
         padding-bottom: 0.7rem;
     }
-    .panel-label.orange {
-        color: #ff8c32;
-        border-bottom: 1px solid rgba(255,140,50,0.15);
+    .panel-label.blue {
+        color: #328cff;
+        border-bottom: 1px solid rgba(50,140,255,0.15);
     }
     .panel-label.green {
         color: #50c878;
@@ -269,7 +269,7 @@ def load_css():
     }
 
     /* ── Progress text ── */
-    .stSpinner > div { color: #ff8c32 !important; }
+    .stSpinner > div { color: #328cff !important; }
 
     /* ── Expander ── */
     details summary {
@@ -361,7 +361,7 @@ if "topic_input" not in st.session_state:
 st.markdown("""
 <div class="hero">
     <div class="hero-eyebrow">Multi-Agent AI System</div>
-    <h1>Research<span>Mind</span></h1>
+    <h1>BLUE <span>MIND</span></h1>
     <p class="hero-sub">
         Four specialized AI agents collaborate — searching, scraping, writing,
         and critiquing — to deliver a polished research report on any topic.
@@ -537,7 +537,7 @@ if r:
     if "writer" in r:
         st.markdown("""
         <div class="report-panel">
-            <div class="panel-label orange">📝 Final Research Report</div>
+            <div class="panel-label blue">📝 Final Research Report</div>
         """, unsafe_allow_html=True)
         st.markdown(r["writer"])
         st.markdown("</div>", unsafe_allow_html=True)
@@ -563,6 +563,6 @@ if r:
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="notice">
-    ResearchMind · Powered by LangChain multi-agent pipeline · Built with Streamlit
+    BLUE MIND · Powered by LangChain multi-agent pipeline · Built with Streamlit
 </div>
 """, unsafe_allow_html=True)
