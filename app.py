@@ -83,13 +83,18 @@ def load_css():
     }
 
     /* ── Input card ── */
-    .input-card {
+    [data-testid="stForm"] {
         background: rgba(255,255,255,0.03);
         border: 1px solid rgba(50,140,255,0.15);
         border-radius: 16px;
         padding: 2rem 2.5rem;
         margin-bottom: 2rem;
         backdrop-filter: blur(8px);
+    }
+
+    /* Hide 'Press Enter to apply' text */
+    [data-testid="InputInstructions"] {
+        display: none !important;
     }
 
     /* ── Streamlit input overrides ── */
@@ -375,8 +380,6 @@ st.markdown("""
 col_input, col_spacer, col_pipeline = st.columns([5, 0.5, 4])
 
 with col_input:
-    st.markdown('<div class="input-card">', unsafe_allow_html=True)
-    
     # Form prevents page reload on hitting 'Enter' in text input
     with st.form(key="research_form", border=False):
         topic = st.text_input(
@@ -396,8 +399,6 @@ with col_input:
                 st.session_state.pipeline_state = {k: "waiting" for k in st.session_state.pipeline_state}
                 st.session_state.is_running = True
                 
-    st.markdown('</div>', unsafe_allow_html=True)
-
     # Example chips
     st.markdown("""
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
