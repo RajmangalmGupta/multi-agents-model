@@ -26,7 +26,9 @@ pip install -r requirements.txt
 ### 3. Environment Variables
 Create a `.env` file in the root directory and add your API keys. The system requires the following keys:
 ```env
-MISTRAL_API_KEY="your_mistral_api_key_here"
+NEXUS_API_KEY="your_nexus_api_key_here"
+NEXUS_BASE_URL="https://nexusapi.navigatelabs.ai"
+NEXUS_MODEL="nova-micro"
 TAVILY_API_KEY="your_tavily_api_key_here"
 OPENWEATHER_API_KEY="your_openweather_api_key_here"
 ```

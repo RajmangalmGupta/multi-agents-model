@@ -4,7 +4,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import AIMessage
 from tools import web_search , scrape_url
 from dotenv import load_dotenv
-from langchain_mistralai import ChatMistralAI
+from langchain_openai import ChatOpenAI
 import os
 import re
 from urllib.parse import quote_plus
@@ -131,15 +131,22 @@ def _fallback_critic(inputs):
         "- The pipeline completed without external model dependencies.\n"
         "- The report is structured and readable.\n\n"
         "Areas to Improve:\n"
-        "- Add valid Mistral and Tavily secrets for richer analysis.\n"
+        "- Add valid Nexus and Tavily secrets for richer analysis.\n"
         "- Expand the sources section with more primary references.\n\n"
         "One line verdict:\n"
         "Solid fallback report; useful, but not as deep as an API-backed run."
     )
 
 #model setup
-_configure_api_key("MISTRAL_API_KEY")
-llm = ChatMistralAI(model = "mistral-small-2506",temperature=0)
+nexus_api_key = _configure_api_key("NEXUS_API_KEY")
+nexus_base_url = _configure_api_key("NEXUS_BASE_URL") or "https://nexusapi.navigatelabs.ai"
+nexus_model = _configure_api_key("NEXUS_MODEL") or "nova-micro"
+llm = ChatOpenAI(
+    model=nexus_model,
+    api_key=nexus_api_key or "missing",
+    base_url=nexus_base_url,
+    temperature=0,
+)
 
 
 #1st agent
